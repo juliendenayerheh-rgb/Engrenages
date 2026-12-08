@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Engrenages — Sciences (5e - 6e primaire)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0ea5e9;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #ea580c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* En-tête & Navigation */
+    header.topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    nav.nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: #fff;
+      color: #1e3a8a;
+    }
+
+    /* Conteneur principal */
+    main.container {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Écran d'identification */
+    .login-box {
+      max-width: 560px;
+      margin: 2rem auto;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      font-size: 1.75rem;
+      color: #1e3a8a;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+      text-align: left;
+      margin: 1.5rem 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Tableau de bord élève */
+    .dashboard-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-tile {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary);
+    }
+
+    .stat-tile .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-tile .value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+    }
+
+    .progress-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin: 0.6rem 0 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Sélecteur de niveaux */
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .level-pill {
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .level-pill.active {
+      background: #1e3a8a;
+      color: #fff;
+    }
+
+    /* Zone d'exercice */
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-pts {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .question-prompt {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 0.75rem 0;
+    }
+
+    .chip-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px;
+    }
+
+    .chip-btn.selected {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: #1e3a8a;
+    }
+
+    /* Schémas SVG interactifs */
+    .schema-box {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+
+    .schema-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .gear-selectable {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .gear-selectable:hover {
+      filter: brightness(0.92);
+    }
+
+    /* Retour immédiat */
+    .feedback-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      border-left: 6px solid var(--primary);
+      background: #f8fafc;
+    }
+
+    .feedback-box.ok {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .feedback-box.ko {
+      border-left-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    /* Carte mentale & Mémo */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .mm-branch {
+      border-radius: 14px;
+      padding: 1rem;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .mm-branch h4 {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+
+    .mm-node-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem;
+    }
+
+    .mm-node-btn:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .memo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .memo-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .memo-card h4 {
+      color: #1e3a8a;
+      margin-bottom: 0.5rem;
+    }
+
+    .memo-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.95rem;
+    }
+
+    .memo-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Tableaux enseignant */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .brand h1 { font-size: 1.05rem; }
+      button { padding: 0.65rem 0.95rem; font-size: 0.92rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚙️</div>
+        <div>
+          <h1>Mission Engrenages</h1>
+          <small>Sciences • 5e &amp; 6e primaire</small>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Navigation principale">
+        <button class="nav-btn active" data-target="screen-game" onclick="showScreen('screen-game')">🎮 Jeu</button>
+        <button class="nav-btn" data-target="screen-revision" onclick="showScreen('screen-revision')">🧠 Carte mentale &amp; Mémo</button>
+        <button class="nav-btn" data-target="screen-teacher" onclick="openTeacherSpace()">👩‍🏫 Espace enseignant</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ÉCRAN D'IDENTIFICATION -->
+    <section id="screen-login" class="screen active">
+      <div class="card login-box">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;">⚙️🔧</div>
+        <h2>Bienvenue dans Mission Engrenages !</h2>
+        <p style="color: var(--muted); margin-top: 0.4rem;">
+          Découvre comment fonctionnent les roues dentées, leur sens de rotation, leur vitesse, les montages fermés et leur histoire à travers des défis variés.
+        </p>
+
+        <form id="login-form" class="form-grid" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="student-firstname">Prénom *</label>
+            <input type="text" id="student-firstname" required placeholder="Ex. : Léa" autocomplete="given-name" />
+          </div>
+          <div class="form-group">
+            <label for="student-lastname">Nom *</label>
+            <input type="text" id="student-lastname" required placeholder="Ex. : Dupont" autocomplete="family-name" />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 0.9rem;">
+            🚀 Commencer à jouer
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ÉCRAN DE JEU -->
+    <section id="screen-game" class="screen">
+      <div id="welcome-banner" class="card" style="background: #eff6ff; border-color: #93c5fd;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <strong id="welcome-text" style="font-size: 1.1rem; color: #1e3a8a;"></strong>
+            <p id="resume-info" style="font-size: 0.9rem; color: var(--muted);"></p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn-secondary" onclick="showScreen('screen-revision')">📖 Ouvrir la carte mentale / mémo</button>
+            <button class="btn-secondary" onclick="switchStudent()">Changer d'élève</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tableau de bord élève -->
+      <div class="dashboard-bar" id="student-dashboard">
+        <div class="stat-tile">
+          <div class="label">Élève</div>
+          <div class="value" id="dash-name">—</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: var(--accent);">
+          <div class="label">Score actuel</div>
+          <div class="value" id="dash-score">0 pts</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: var(--success);">
+          <div class="label">Réussite</div>
+          <div class="value" id="dash-rate">0 %</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: var(--secondary);">
+          <div class="label">Questions faites</div>
+          <div class="value" id="dash-done">0 / 0</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: #16a34a;">
+          <div class="label">Bonnes / Erreurs</div>
+          <div class="value" id="dash-wl">0 / 0</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: #7c3aed;">
+          <div class="label">Meilleur score</div>
+          <div class="value" id="dash-best">0 %</div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600;">
+        <span>Progression dans la session</span>
+        <span id="progress-label">0 %</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div id="weak-topics-box" class="card" style="padding: 0.9rem 1.2rem; display: none;">
+        <strong>📌 Notions à encore travailler :</strong>
+        <span id="weak-topics-list" style="color: var(--warning); font-weight: 600;"></span>
+      </div>
+
+      <!-- Sélecteur de niveaux -->
+      <div class="level-pills" id="level-pills">
+        <button class="level-pill active" data-level="all" onclick="setLevelFilter('all')">Tous les défis</button>
+        <button class="level-pill" data-level="1" onclick="setLevelFilter(1)">Niveau 1 : Bases &amp; objets</button>
+        <button class="level-pill" data-level="2" onclick="setLevelFilter(2)">Niveau 2 : Sens &amp; vitesse</button>
+        <button class="level-pill" data-level="3" onclick="setLevelFilter(3)">Niveau 3 : Montages &amp; défis</button>
+      </div>
+
+      <!-- Zone d'exercice actif -->
+      <div id="question-card" class="card"></div>
+
+      <!-- Bilan final -->
+      <div id="summary-card" class="card" style="display: none;"></div>
+    </section>
+
+    <!-- ESPACE RÉVISION : CARTE MENTALE & FICHES MÉMO -->
+    <section id="screen-revision" class="screen">
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <h2>🧠 Espace de révision — Les engrenages</h2>
+            <p style="color: var(--muted);">Consulte la carte mentale ou les fiches mémo à tout moment sans perdre ta partie !</p>
+          </div>
+          <button class="btn-primary" onclick="showScreen('screen-game')">⬅️ Retour au jeu</button>
+        </div>
+
+        <div class="actions-row" style="margin-top: 1rem;">
+          <button class="btn-primary" id="tab-mm" onclick="switchRevisionTab('mm')">🗺️ Carte mentale interactive</button>
+          <button class="btn-secondary" id="tab-memo" onclick="switchRevisionTab('memo')">📒 Fiches mémo</button>
+        </div>
+      </div>
+
+      <div id="revision-mm" class="card">
+        <h3>Carte mentale : Les engrenages (clique sur une notion pour voir l'explication)</h3>
+        <div id="mm-detail" class="feedback-box" style="margin-top: 0.85rem;">
+          <strong>💡 Astuce :</strong> Clique sur n'importe quelle branche de la carte mentale ci-dessous pour afficher un rappel clair.
+        </div>
+        <div class="mindmap-grid">
+          <div class="mm-branch" style="border-color: #2563eb;">
+            <h4 style="color: #1d4ed8;">⚙️ Définition &amp; vocabulaire</h4>
+            <button class="mm-node-btn" onclick="showMmDetail('Engrenage', 'Système mécanique composé d’au moins deux roues dentées qui se transmettent un mouvement de rotation et en modifient la vitesse.')">Engrenage</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Rotation & Engrènement', 'Rotation : mouvement d’un corps autour d’un point ou d’un axe. Engrènement : emboîtement des dents et action commune des roues qui s’entraînent.')">Rotation &amp; Engrènement</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Roue menante / menée / Pignon', 'Roue menante (motrice) : celle qui entraîne les autres. Roue menée : celle qui est entraînée. Pignon : roue qui possède le moins de dents.')">Roue menante, menée &amp; pignon</button>
+          </div>
+
+          <div class="mm-branch" style="border-color: #0d9488;">
+            <h4 style="color: #0f766e;">🔄 Sens de rotation</h4>
+            <button class="mm-node-btn" onclick="showMmDetail('Deux roues engrenées', 'Deux roues dentées en contact tournent toujours en sens inverse l’une de l’autre (horaire ↔ antihoraire).')">Deux roues en contact</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Train de roues (montage ouvert)', 'Dans un train d’engrenages, les roues impaires (1re, 3e, 5e…) tournent dans le même sens que la roue motrice ; les roues paires (2e, 4e, 6e…) tournent dans le sens opposé.')">Roues paires et impaires</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Engrenages fermés', 'Un montage fermé avec un nombre PAIR de roues fonctionne. Avec un nombre IMPAIR de roues, il ne fonctionne pas.')">Montages fermés (pair / impair)</button>
+          </div>
+
+          <div class="mm-branch" style="border-color: #d97706;">
+            <h4 style="color: #b45309;">⚡ Vitesse &amp; taille des roues</h4>
+            <button class="mm-node-btn" onclick="showMmDetail('Grande vs petite roue', 'Une grande roue (plus de dents) tourne moins vite et fait moins de tours ; une petite roue (moins de dents) tourne plus vite et fait plus de tours.')">Grande vs petite roue</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Même nombre de dents', 'Deux roues ayant le même nombre de dents tournent à la même vitesse de rotation.')">Même nombre de dents</button>
+          </div>
+
+          <div class="mm-branch" style="border-color: #7c3aed;">
+            <h4 style="color: #6d28d9;">🚲 Vie courante &amp; histoire</h4>
+            <button class="mm-node-btn" onclick="showMmDetail('Objets de la vie courante', 'Exemples : vélo, essoreuse à salade, ouvre-boîte, montre, correcteur (ruban), tire-bouchon, speedy chef.')">Objets du quotidien</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Un peu d’histoire', 'Connus des Grecs (peu utilisés), développés au Moyen Âge en bois (moulins), perfectionnés en Italie (Léonard de Vinci), puis généralisés en métal (horlogerie, machines au XIXe s.).')">Histoire des engrenages</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="revision-memo" class="card" style="display: none;">
+        <h3>Fiches mémo par thème</h3>
+        <div class="memo-grid" style="margin-top: 1rem;">
+          <div class="memo-card">
+            <h4>Fiche 1 — Vocabulaire essentiel</h4>
+            <ul>
+              <li><strong>Engrenage :</strong> au moins deux roues dentées qui se transmettent un mouvement de rotation.</li>
+              <li><strong>Roue menante (motrice) :</strong> entraîne les autres roues.</li>
+              <li><strong>Roue menée :</strong> est entraînée par une autre roue.</li>
+              <li><strong>Pignon :</strong> la roue qui a le moins de dents.</li>
+              <li><strong>Erreur fréquente :</strong> confondre pignon (moins de dents) et grande roue (plus de dents).</li>
+            </ul>
+          </div>
+
+          <div class="memo-card">
+            <h4>Fiche 2 — Sens &amp; montages fermés</h4>
+            <ul>
+              <li>Deux roues engrenées tournent en sens opposé.</li>
+              <li>Dans un train ouvert : roues impaires = même sens que la motrice ; roues paires = sens opposé.</li>
+              <li><strong>Engrenage fermé :</strong> fonctionne s'il a un <strong>nombre pair</strong> de roues ; ne fonctionne pas s'il a un <strong>nombre impair</strong> de roues.</li>
+            </ul>
+          </div>
+
+          <div class="memo-card">
+            <h4>Fiche 3 — Vitesse, objets &amp; histoire</h4>
+            <ul>
+              <li>La taille des roues joue sur la <strong>vitesse</strong> (pas sur le sens).</li>
+              <li>Plus une roue a de dents, plus elle tourne <strong>lentement</strong> ; moins elle a de dents, plus elle tourne <strong>vite</strong>.</li>
+              <li><strong>Objets :</strong> vélo, essoreuse à salade, ouvre-boîte, montre, correcteur…</li>
+              <li><strong>Histoire :</strong> les engrenages en <strong>bois</strong> ont précédé les engrenages métalliques.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACE ENSEIGNANT -->
+    <section id="screen-teacher" class="screen">
+      <div id="teacher-auth-card" class="card" style="max-width: 520px; margin: 1.5rem auto;">
+        <h2>🔐 Espace enseignant</h2>
+        <p id="teacher-auth-msg" style="color: var(--muted); margin: 0.5rem 0 1rem;"></p>
+        <form onsubmit="handleTeacherAuth(event)" class="form-grid">
+          <div class="form-group">
+            <label for="teacher-pass">Code / mot de passe enseignant</label>
+            <input type="password" id="teacher-pass" required placeholder="Saisissez votre code d'accès" />
+          </div>
+          <div class="form-group" id="teacher-pass-confirm-group" style="display: none;">
+            <label for="teacher-pass-confirm">Confirmer le code enseignant</label>
+            <input type="password" id="teacher-pass-confirm" placeholder="Confirmez votre code" />
+          </div>
+          <button type="submit" class="btn-primary" id="teacher-auth-btn">Accéder au tableau de bord</button>
+        </form>
+      </div>
+
+      <div id="teacher-panel" style="display: none;">
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+            <div>
+              <h2>👩‍🏫 Tableau de bord enseignant</h2>
+              <p style="color: var(--muted);">Statistiques collectives, suivi individuel et export des résultats (stockage local sur cet appareil).</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <button class="btn-success" onclick="exportCSV()">📊 Exporter CSV / Excel</button>
+              <button class="btn-danger" onclick="resetAllResults()">🗑️ Réinitialiser</button>
+              <button class="btn-secondary" onclick="lockTeacher()">🔒 Verrouiller</button>
+            </div>
+          </div>
+
+          <div class="dashboard-bar" id="class-stats" style="margin-top: 1.25rem;"></div>
+          <div id="class-insights" class="feedback-box" style="margin-top: 0.5rem;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Résultats individuels des élèves</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.85rem;">
+            <input type="text" id="search-student" oninput="renderTeacherTable()" placeholder="Rechercher un prénom ou un nom..." style="padding: 0.6rem 0.9rem; border: 2px solid var(--border); border-radius: 10px; min-width: 240px;" />
+            <select id="sort-students" onchange="renderTeacherTable()" style="padding: 0.6rem 0.9rem; border: 2px solid var(--border); border-radius: 10px;">
+              <option value="recent">Tri : plus récent</option>
+              <option value="score_desc">Tri : meilleur score</option>
+              <option value="name_asc">Tri : nom (A → Z)</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Élève</th>
+                  <th>Date</th>
+                  <th>Score</th>
+                  <th>Réussite</th>
+                  <th>Bonnes / Fausses</th>
+                  <th>Temps</th>
+                  <th>Tentatives</th>
+                  <th>Détail</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-tbody"></tbody>
+            </table>
+          </div>
+          <div id="attempt-detail-box" class="feedback-box" style="display: none; margin-top: 1rem;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       DONNÉES PÉDAGOGIQUES (STRICTEMENT ISSUES DES DOCUMENTS FOURNIS)
+       ===================================================================== */
+    const QUESTIONS = [
+      {
+        id: "q1",
+        level: 1,
+        topic: "Vocabulaire",
+        type: "mcq",
+        points: 10,
+        prompt: "Comment appelle-t-on la roue d'un engrenage qui possède le plus petit nombre de dents ?",
+        options: ["La roue motrice", "Le pignon", "La roue menée"],
+        answer: 1,
+        explanation: "La roue qui possède le plus petit nombre de dents est appelée le pignon."
+      },
+      {
+        id: "q2",
+        level: 1,
+        topic: "Vie courante",
+        type: "multi",
+        points: 15,
+        prompt: "Clique sur TOUS les objets de la vie courante qui utilisent un mécanisme d'engrenages :",
+        items: [
+          { id: "velo", label: "🚲 Un vélo", isGear: true },
+          { id: "ciseaux", label: "✂️ Des ciseaux", isGear: false },
+          { id: "essoreuse", label: "🥗 Une essoreuse à salade", isGear: true },
+          { id: "ouvreboite", label: "🥫 Un ouvre-boîte", isGear: true },
+          { id: "violon", label: "🎻 Un violon", isGear: false },
+          { id: "correcteur", label: "🖍️ Un correcteur (ruban)", isGear: true }
+        ],
+        explanation: "Le vélo, l'essoreuse à salade, l'ouvre-boîte et le correcteur utilisent des engrenages (tout comme la montre, le tire-bouchon ou le speedy chef)."
+      },
+      {
+        id: "q3",
+        level: 1,
+        topic: "Histoire des engrenages",
+        type: "vf",
+        points: 10,
+        prompt: "Vrai ou Faux : « Les engrenages métalliques ont précédé les engrenages en bois. »",
+        isTrue: false,
+        correction: "Faux : les premiers engrenages réellement utilisables étaient en bois (moulins, puis Léonard de Vinci), avant la généralisation des engrenages métalliques.",
+        explanation: "Les engrenages en bois ont précédé les engrenages métalliques."
+      },
+      {
+        id: "q4",
+        level: 1,
+        topic: "Vocabulaire",
+        type: "match",
+        points: 15,
+        prompt: "Associe chaque terme à sa définition exacte :",
+        pairs: [
+          { left: "Rotation", right: "Mouvement d'un corps autour d'un point ou d'un axe" },
+          { left: "Roue menante (motrice)", right: "Roue qui entraîne l'autre dans son mouvement" },
+          { left: "Pignon", right: "Roue qui possède le plus petit nombre de dents" }
+        ],
+        explanation: "Chaque terme correspond à une notion précise du vocabulaire des engrenages."
+      },
+      {
+        id: "q5",
+        level: 2,
+        topic: "Vitesse et taille",
+        type: "schema_select",
+        points: 15,
+        prompt: "Observe ce train de 3 roues (A grande, B moyenne, C petite). Clique sur la roue qui tournera le PLUS VITE !",
+        schemaType: "speed_fast",
+        correctGear: "C",
+        explanation: "La petite roue (C) a moins de dents : elle fait plus de tours et tourne donc plus vite que les grandes roues."
+      },
+      {
+        id: "q6",
+        level: 2,
+        topic: "Sens de rotation",
+        type: "mcq",
+        points: 15,
+        prompt: "Dans un train d'engrenages (montage ouvert) actionné par une roue motrice, dans quel sens tourne la 4e roue ?",
+        options: [
+          "Dans le même sens que la roue motrice (les roues paires ont le même sens)",
+          "Dans le sens opposé à la roue motrice (les roues paires tournent en sens contraire)",
+          "Elle ne tourne pas"
+        ],
+        answer: 1,
+        explanation: "Dans un montage ouvert, les roues paires (2e, 4e, 6e...) tournent dans le sens opposé à la roue motrice ; les roues impaires (1re, 3e, 5e...) tournent dans le même sens."
+      },
+      {
+        id: "q7",
+        level: 2,
+        topic: "Vitesse et taille",
+        type: "vf",
+        points: 10,
+        prompt: "Vrai ou Faux : « Au plus la roue est grande, au plus elle sera rapide. »",
+        isTrue: false,
+        correction: "Faux : au plus la roue est grande (et a plus de dents), au plus elle sera lente. Plus elle est petite, plus elle est rapide.",
+        explanation: "La taille des roues joue sur la vitesse de rotation : une grande roue est plus lente qu'une petite roue."
+      },
+      {
+        id: "q8",
+        level: 2,
+        topic: "Vitesse et taille",
+        type: "mcq",
+        points: 15,
+        prompt: "Deux roues dentées A et B possèdent toutes les deux 14 dents. Que peut-on dire de leur vitesse ?",
+        options: [
+          "Elles tournent à la même vitesse de rotation",
+          "La roue A tourne deux fois plus vite que la roue B",
+          "La roue B est toujours plus lente que la roue A"
+        ],
+        answer: 0,
+        explanation: "Deux roues constituées du même nombre de dents tournent à la même vitesse."
+      },
+      {
+        id: "q9",
+        level: 3,
+        topic: "Engrenages fermés",
+        type: "closed_loop",
+        points: 20,
+        prompt: "Défi montage fermé : un montage d'engrenages fermé de 5 roues est assemblé. Fonctionne-t-il ?",
+        options: [
+          "Non, un engrenage fermé de 5 roues (nombre impair) ne fonctionne pas",
+          "Oui, tous les montages fermés fonctionnent quel que soit le nombre de roues",
+          "Oui, mais uniquement s'il n'y a pas de pignon"
+        ],
+        answer: 0,
+        explanation: "Un montage d'engrenages fermé constitué d'un nombre pair de roues fonctionne ; constitué d'un nombre impair de roues (comme 5), il ne fonctionne pas."
+      },
+      {
+        id: "q10",
+        level: 3,
+        topic: "Histoire des engrenages",
+        type: "order",
+        points: 20,
+        prompt: "Remets ces étapes de l'histoire des engrenages dans l'ordre chronologique (du plus ancien au plus récent) :",
+        steps: [
+          "Les Grecs connaissent les engrenages mais préfèrent cordages, poulies et vis.",
+          "Au Moyen Âge, les engrenages en bois deviennent fréquents dans les moulins.",
+          "Au XVe siècle en Italie, Léonard de Vinci étudie des engrenages complexes en bois.",
+          "Aux XVIIe–XIXe siècles, les engrenages métalliques se généralisent (horlogerie, machines)."
+        ],
+        explanation: "Ordre chronologique : Grecs → Moyen Âge (moulins en bois) → XVe siècle (Léonard de Vinci) → XVIIe–XIXe siècles (métal et machines)."
+      },
+      {
+        id: "q11",
+        level: 3,
+        topic: "Sens de rotation",
+        type: "schema_select",
+        points: 20,
+        prompt: "La roue 1 (à gauche) tourne dans le sens des aiguilles d'une montre. Clique sur la roue qui tourne dans le MÊME sens que la roue 1 (3e roue) !",
+        schemaType: "same_direction_3",
+        correctGear: "3",
+        explanation: "Roue 1 : sens horaire → Roue 2 (paire) : sens antihoraire → Roue 3 (impaire) : même sens que la roue 1 (horaire)."
+      },
+      {
+        id: "q12",
+        level: 3,
+        topic: "Engrenages fermés",
+        type: "vf",
+        points: 15,
+        prompt: "Vrai ou Faux : « Un montage d'engrenages fermé constitué d'un nombre pair de roues fonctionne. »",
+        isTrue: true,
+        correction: "Vrai : un montage fermé composé d'un nombre pair de roues fonctionne.",
+        explanation: "Contrairement à un montage fermé impair qui bloque, un montage fermé pair fonctionne."
+      }
+    ];
+
+    /* =====================================================================
+       ÉTAT DE L'APPLICATION & SAUVEGARDE LOCALE
+       ===================================================================== */
+    const STORAGE_KEY_STUDENTS = "mission_engrenages_students_v1";
+    const STORAGE_KEY_TEACHER_HASH = "mission_engrenages_teacher_hash_v1";
+
+    let appState = {
+      currentStudent: null, // { firstName, lastName, key }
+      levelFilter: "all",
+      currentIndex: 0,
+      sessionAnswers: {}, // questionId -> { correct, earnedPoints, responseSummary }
+      sessionStartedAt: null,
+      reviewOnlyIds: null,
+      selectedMulti: new Set(),
+      selectedMatchLeft: null,
+      selectedMatchPairs: {},
+      selectedOrder: [],
+      selectedGear: null
+    };
+
+    function loadStudentsDB() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENTS) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStudentsDB(db) {
+      localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(db));
+    }
+
+    function normalizeStudentKey(firstName, lastName) {
+      return `${firstName.trim().toLowerCase()}__${lastName.trim().toLowerCase()}`;
+    }
+
+    function getActiveQuestions() {
+      if (Array.isArray(appState.reviewOnlyIds)) {
+        return QUESTIONS.filter(q => appState.reviewOnlyIds.includes(q.id));
+      }
+      if (appState.levelFilter === "all") return QUESTIONS;
+      return QUESTIONS.filter(q => q.level === Number(appState.levelFilter));
+    }
+
+    /* =====================================================================
+       NAVIGATION & IDENTIFICATION
+       ===================================================================== */
+    function showScreen(screenId) {
+      if (screenId !== "screen-login" && screenId !== "screen-teacher" && !appState.currentStudent) {
+        screenId = "screen-login";
+      }
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === screenId);
+      });
+
+      if (screenId === "screen-game" && appState.currentStudent) {
+        updateDashboard();
+        renderQuestionOrSummary();
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const firstName = document.getElementById("student-firstname").value.trim();
+      const lastName = document.getElementById("student-lastname").value.trim();
+      if (!firstName || !lastName) return;
+
+      const key = normalizeStudentKey(firstName, lastName);
+      const db = loadStudentsDB();
+
+      if (!db[key]) {
+        db[key] = {
+          firstName,
+          lastName,
+          attempts: [],
+          inProgress: null
+        };
+      }
+
+      appState.currentStudent = { firstName, lastName, key };
+      appState.reviewOnlyIds = null;
+
+      if (db[key].inProgress && Object.keys(db[key].inProgress.answers || {}).length > 0) {
+        appState.sessionAnswers = db[key].inProgress.answers;
+        appState.currentIndex = db[key].inProgress.currentIndex || 0;
+        appState.sessionStartedAt = db[key].inProgress.startedAt || Date.now();
+        document.getElementById("resume-info").textContent = "Partie précédente retrouvée : tu peux reprendre là où tu t'étais arrêté !";
+      } else {
+        appState.sessionAnswers = {};
+        appState.currentIndex = 0;
+        appState.sessionStartedAt = Date.now();
+        document.getElementById("resume-info").textContent = "Nouvelle session démarrée. Bon courage !";
+      }
+
+      saveStudentsDB(db);
+      document.getElementById("welcome-text").textContent = `Bonjour ${firstName} ${lastName} ! Prêt(e) à relever les défis des engrenages ?`;
+      showScreen("screen-game");
+    }
+
+    function switchStudent() {
+      persistInProgress();
+      appState.currentStudent = null;
+      document.getElementById("login-form").reset();
+      showScreen("screen-login");
+    }
+
+    function persistInProgress() {
+      if (!appState.currentStudent) return;
+      const db = loadStudentsDB();
+      const rec = db[appState.currentStudent.key];
+      if (!rec) return;
+      rec.inProgress = {
+        currentIndex: appState.currentIndex,
+        answers: appState.sessionAnswers,
+        startedAt: appState.sessionStartedAt || Date.now()
+      };
+      saveStudentsDB(db);
+    }
+
+    /* =====================================================================
+       TABLEAU DE BORD ÉLÈVE & PROGRESSION
+       ===================================================================== */
+    function updateDashboard() {
+      if (!appState.currentStudent) return;
+      const db = loadStudentsDB();
+      const rec = db[appState.currentStudent.key];
+      const activeQs = getActiveQuestions();
+
+      const answeredIds = Object.keys(appState.sessionAnswers);
+      let score = 0;
+      let maxPoints = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const weakTopics = new Set();
+
+      activeQs.forEach(q => {
+        maxPoints += q.points;
+        const ans = appState.sessionAnswers[q.id];
+        if (ans) {
+          score += ans.earnedPoints || 0;
+          if (ans.correct) {
+            correctCount++;
+          } else {
+            wrongCount++;
+            weakTopics.add(q.topic);
+          }
+        }
+      });
+
+      const doneInView = activeQs.filter(q => Boolean(appState.sessionAnswers[q.id])).length;
+      const totalAnsweredCount = correctCount + wrongCount;
+      const rate = totalAnsweredCount > 0 ? Math.round((correctCount / totalAnsweredCount) * 100) : 0;
+      const progressPct = activeQs.length > 0 ? Math.round((doneInView / activeQs.length) * 100) : 0;
+
+      const bestAttempt = (rec && rec.attempts && rec.attempts.length)
+        ? Math.max(...rec.attempts.map(a => a.rate))
+        : rate;
+
+      document.getElementById("dash-name").textContent = appState.currentStudent.firstName;
+      document.getElementById("dash-score").textContent = `${score} / ${maxPoints || 0} pts`;
+      document.getElementById("dash-rate").textContent = `${rate} %`;
+      document.getElementById("dash-done").textContent = `${doneInView} / ${activeQs.length}`;
+      document.getElementById("dash-wl").textContent = `${correctCount} / ${wrongCount}`;
+      document.getElementById("dash-best").textContent = `${bestAttempt} %`;
+
+      document.getElementById("progress-fill").style.width = `${progressPct}%`;
+      document.getElementById("progress-label").textContent = `${progressPct} %`;
+
+      const weakBox = document.getElementById("weak-topics-box");
+      if (weakTopics.size > 0) {
+        weakBox.style.display = "block";
+        document.getElementById("weak-topics-list").textContent = Array.from(weakTopics).join(" • ");
+      } else {
+        weakBox.style.display = "none";
+      }
+    }
+
+    function setLevelFilter(level) {
+      appState.levelFilter = level;
+      appState.reviewOnlyIds = null;
+      appState.currentIndex = 0;
+      document.querySelectorAll(".level-pill").forEach(p => {
+        p.classList.toggle("active", String(p.dataset.level) === String(level));
+      });
+      document.getElementById("summary-card").style.display = "none";
+      document.getElementById("question-card").style.display = "block";
+      updateDashboard();
+      renderQuestionOrSummary();
+    }
+
+    /* =====================================================================
+       RENDU & VALIDATION DES EXERCICES VARIÉS
+       ===================================================================== */
+    function resetQuestionSelections() {
+      appState.selectedMulti = new Set();
+      appState.selectedMatchLeft = null;
+      appState.selectedMatchPairs = {};
+      appState.selectedOrder = [];
+      appState.selectedGear = null;
+    }
+
+    function renderGearSchema(mode) {
+      if (mode === "speed_fast") {
+        return `
+          <div class="schema-box">
+            <svg viewBox="0 0 420 150" width="420" height="150" role="img" aria-label="Trois roues dentées A, B et C de tailles différentes">
+              <!-- Roue A (grande) -->
+              <g class="gear-selectable" onclick="pickGear('A')">
+                <circle cx="85" cy="75" r="46" fill="#93c5fd" stroke="#1e3a8a" stroke-width="4" />
+                <circle cx="85" cy="75" r="10" fill="#fff" stroke="#1e3a8a" stroke-width="3" />
+                <text x="85" y="138" text-anchor="middle" font-weight="700" fill="#0f172a">Roue A (grande)</text>
+              </g>
+              <!-- Roue B (moyenne) -->
+              <g class="gear-selectable" onclick="pickGear('B')">
+                <circle cx="195" cy="75" r="32" fill="#fcd34d" stroke="#92400e" stroke-width="4" />
+                <circle cx="195" cy="75" r="8" fill="#fff" stroke="#92400e" stroke-width="3" />
+                <text x="195" y="138" text-anchor="middle" font-weight="700" fill="#0f172a">Roue B (moyenne)</text>
+              </g>
+              <!-- Roue C (petite) -->
+              <g class="gear-selectable" onclick="pickGear('C')">
+                <circle cx="285" cy="75" r="20" fill="#86efac" stroke="#166534" stroke-width="4" />
+                <circle cx="285" cy="75" r="5" fill="#fff" stroke="#166534" stroke-width="2.5" />
+                <text x="315" y="138" text-anchor="middle" font-weight="700" fill="#0f172a">Roue C (petite)</text>
+              </g>
+            </svg>
+            <div id="gear-choice-label" style="font-weight: 700; color: #1e3a8a; margin-top: 0.4rem;">Sélection : aucune roue choisie</div>
+          </div>`;
+      }
+
+      return `
+        <div class="schema-box">
+          <svg viewBox="0 0 440 150" width="440" height="150" role="img" aria-label="Quatre roues dentées numérotées 1, 2, 3 et 4">
+            <line x1="55" y1="22" x2="95" y2="22" stroke="#dc2626" stroke-width="3" marker-end="url(#arr)" />
+            <defs>
+              <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L7,3 z" fill="#dc2626" />
+              </marker>
+            </defs>
+            <g class="gear-selectable" onclick="pickGear('1')">
+              <circle cx="75" cy="75" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="4" />
+              <text x="75" y="81" text-anchor="middle" font-weight="800">1</text>
+            </g>
+            <g class="gear-selectable" onclick="pickGear('2')">
+              <circle cx="152" cy="75" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="4" />
+              <text x="152" y="81" text-anchor="middle" font-weight="800">2</text>
+            </g>
+            <g class="gear-selectable" onclick="pickGear('3')">
+              <circle cx="229" cy="75" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="4" />
+              <text x="229" y="81" text-anchor="middle" font-weight="800">3</text>
+            </g>
+            <g class="gear-selectable" onclick="pickGear('4')">
+              <circle cx="306" cy="75" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="4" />
+              <text x="306" y="81" text-anchor="middle" font-weight="800">4</text>
+            </g>
+          </svg>
+          <div id="gear-choice-label" style="font-weight: 700; color: #1e3a8a; margin-top: 0.4rem;">Sélection : aucune roue choisie</div>
+        </div>`;
+    }
+
+    function pickGear(g) {
+      appState.selectedGear = g;
+      const lbl = document.getElementById("gear-choice-label");
+      if (lbl) lbl.textContent = `Sélection : roue ${g}`;
+    }
+
+    function renderQuestionOrSummary() {
+      const qs = getActiveQuestions();
+      const qCard = document.getElementById("question-card");
+      const sumCard = document.getElementById("summary-card");
+
+      if (appState.currentIndex >= qs.length) {
+        qCard.style.display = "none";
+        renderFinalSummary(qs);
+        return;
+      }
+
+      sumCard.style.display = "none";
+      qCard.style.display = "block";
+      resetQuestionSelections();
+
+      const q = qs[appState.currentIndex];
+      const existing = appState.sessionAnswers[q.id];
+
+      let bodyHtml = "";
+      if (q.type === "mcq" || q.type === "closed_loop") {
+        bodyHtml = `<div class="options-list" id="mcq-options">` +
+          q.options.map((opt, idx) =>
+            `<button type="button" class="option-btn" data-idx="${idx}" onclick="selectMcq(${idx})">${String.fromCharCode(65 + idx)}. ${opt}</button>`
+          ).join("") +
+          `</div>`;
+      } else if (q.type === "vf") {
+        bodyHtml = `<div class="options-list" id="vf-options">
+          <button type="button" class="option-btn" data-val="true" onclick="selectVf(true)">✅ Vrai</button>
+          <button type="button" class="option-btn" data-val="false" onclick="selectVf(false)">❌ Faux</button>
+        </div>`;
+      } else if (q.type === "multi") {
+        bodyHtml = `<div class="chip-grid">` +
+          q.items.map(it =>
+            `<button type="button" class="chip-btn" id="chip-${it.id}" onclick="toggleMulti('${it.id}')">${it.label}</button>`
+          ).join("") +
+          `</div>`;
+      } else if (q.type === "match") {
+        bodyHtml = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          <div>
+            <strong>1. Choisis un mot :</strong>
+            <div class="options-list" style="margin-top: 0.5rem;">
+              ${q.pairs.map((p, i) => `<button type="button" class="option-btn" id="m-left-${i}" onclick="pickMatchLeft(${i})">${p.left}</button>`).join("")}
+            </div>
+          </div>
+          <div>
+            <strong>2. Clique sur sa définition :</strong>
+            <div class="options-list" style="margin-top: 0.5rem;">
+              ${q.pairs.map((p, i) => `<button type="button" class="option-btn" id="m-right-${i}" onclick="pickMatchRight(${i})">${p.right}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div id="match-status" style="margin-top: 0.75rem; font-weight: 600; color: var(--primary-dark);">Associations réalisées : 0 / ${q.pairs.length}</div>`;
+      } else if (q.type === "order") {
+        bodyHtml = `<p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 0.5rem;">Clique sur les étapes dans l'ordre chronologique (1er puis 2e, etc.) :</p>
+          <div class="options-list">` +
+          q.steps.map((st, idx) =>
+            `<button type="button" class="option-btn" id="ord-btn-${idx}" onclick="pickOrderStep(${idx})">${st}</button>`
+          ).join("") +
+          `</div>
+          <div style="margin-top: 0.6rem; display: flex; justify-content: space-between; align-items: center;">
+            <span id="order-status" style="font-weight: 600;">Ordre choisi : 0 / ${q.steps.length}</span>
+            <button type="button" class="btn-secondary" style="padding: 0.45rem 0.8rem; font-size: 0.85rem;" onclick="resetOrder()">Réinitialiser l'ordre</button>
+          </div>`;
+      } else if (q.type === "schema_select") {
+        bodyHtml = renderGearSchema(q.schemaType);
+      }
+
+      let feedbackHtml = "";
+      if (existing) {
+        feedbackHtml = `<div class="feedback-box ${existing.correct ? "ok" : "ko"}">
+          <strong>${existing.correct ? "✅ Bravo ! Réponse validée." : "❌ À revoir."}</strong>
+          <p style="margin-top: 0.35rem;">${existing.detail}</p>
+        </div>`;
+      }
+
+      qCard.innerHTML = `
+        <div class="question-header">
+          <div>
+            <span class="badge">Niveau ${q.level} • ${q.topic}</span>
+            <span class="badge badge-pts">+${q.points} pts</span>
+          </div>
+          <span style="font-weight: 700; color: var(--muted);">Question ${appState.currentIndex + 1} / ${qs.length}</span>
+        </div>
+        <div class="question-prompt">${q.prompt}</div>
+        ${bodyHtml}
+        <div class="actions-row">
+          <button type="button" class="btn-primary" id="btn-validate" onclick="validateCurrentQuestion()" ${existing ? "disabled" : ""}>Valider ma réponse</button>
+          <button type="button" class="btn-secondary" onclick="prevQuestion()" ${appState.currentIndex === 0 ? "disabled" : ""}>⬅️ Précédente</button>
+          <button type="button" class="btn-accent" onclick="nextQuestion()">${appState.currentIndex + 1 === qs.length ? "Voir mon bilan 🏁" : "Suivante ➡️"}</button>
+        </div>
+        ${feedbackHtml}
+      `;
+    }
+
+    let tempChoice = null;
+
+    function selectMcq(idx) {
+      tempChoice = idx;
+      document.querySelectorAll("#mcq-options .option-btn").forEach((b, i) => {
+        b.classList.toggle("selected", i === idx);
+      });
+    }
+
+    function selectVf(val) {
+      tempChoice = val;
+      document.querySelectorAll("#vf-options .option-btn").forEach(b => {
+        b.classList.toggle("selected", String(b.dataset.val) === String(val));
+      });
+    }
+
+    function toggleMulti(id) {
+      if (appState.selectedMulti.has(id)) appState.selectedMulti.delete(id);
+      else appState.selectedMulti.add(id);
+      document.getElementById(`chip-${id}`).classList.toggle("selected", appState.selectedMulti.has(id));
+    }
+
+    function pickMatchLeft(i) {
+      appState.selectedMatchLeft = i;
+      document.querySelectorAll("[id^='m-left-']").forEach((b, idx) => b.classList.toggle("selected", idx === i));
+    }
+
+    function pickMatchRight(rightIdx) {
+      if (appState.selectedMatchLeft === null) return;
+      appState.selectedMatchPairs[appState.selectedMatchLeft] = rightIdx;
+      const count = Object.keys(appState.selectedMatchPairs).length;
+      document.getElementById("match-status").textContent = `Associations réalisées : ${count} / 3`;
+      document.getElementById(`m-left-${appState.selectedMatchLeft}`).classList.remove("selected");
+      appState.selectedMatchLeft = null;
+    }
+
+    function pickOrderStep(idx) {
+      if (appState.selectedOrder.includes(idx)) return;
+      appState.selectedOrder.push(idx);
+      const pos = appState.selectedOrder.length;
+      const btn = document.getElementById(`ord-btn-${idx}`);
+      btn.classList.add("selected");
+      btn.textContent = `[${pos}] ${btn.textContent}`;
+      document.getElementById("order-status").textContent = `Ordre choisi : ${pos} / 4`;
+    }
+
+    function resetOrder() {
+      appState.selectedOrder = [];
+      renderQuestionOrSummary();
+    }
+
+    function validateCurrentQuestion() {
+      const qs = getActiveQuestions();
+      const q = qs[appState.currentIndex];
+      let correct = false;
+      let detail = q.explanation;
+
+      if (q.type === "mcq" || q.type === "closed_loop") {
+        if (tempChoice === null) return;
+        correct = tempChoice === q.answer;
+      } else if (q.type === "vf") {
+        if (tempChoice === null) return;
+        correct = tempChoice === q.isTrue;
+        detail = `${q.correction} — ${q.explanation}`;
+      } else if (q.type === "multi") {
+        const expected = new Set(q.items.filter(x => x.isGear).map(x => x.id));
+        correct =
+          appState.selectedMulti.size === expected.size &&
+          Array.from(appState.selectedMulti).every(id => expected.has(id));
+      } else if (q.type === "match") {
+        correct = [0, 1, 2].every(i => appState.selectedMatchPairs[i] === i);
+      } else if (q.type === "order") {
+        correct =
+          appState.selectedOrder.length === 4 &&
+          appState.selectedOrder.every((val, idx) => val === idx);
+      } else if (q.type === "schema_select") {
+        if (!appState.selectedGear) return;
+        correct = appState.selectedGear === q.correctGear;
+      }
+
+      tempChoice = null;
+      appState.sessionAnswers[q.id] = {
+        correct,
+        earnedPoints: correct ? q.points : 0,
+        detail,
+        topic: q.topic,
+        level: q.level
+      };
+
+      persistInProgress();
+      updateDashboard();
+      renderQuestionOrSummary();
+    }
+
+    function prevQuestion() {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex--;
+        persistInProgress();
+        renderQuestionOrSummary();
+      }
+    }
+
+    function nextQuestion() {
+      const qs = getActiveQuestions();
+      if (appState.currentIndex + 1 < qs.length) {
+        appState.currentIndex++;
+        persistInProgress();
+        renderQuestionOrSummary();
+      } else {
+        appState.currentIndex = qs.length;
+        saveCompletedAttempt(qs);
+        renderQuestionOrSummary();
+      }
+    }
+
+    function saveCompletedAttempt(qs) {
+      if (!appState.currentStudent) return;
+      const db = loadStudentsDB();
+      const rec = db[appState.currentStudent.key];
+      if (!rec) return;
+
+      let score = 0;
+      let maxPoints = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const mastered = new Set();
+      const toReview = new Set();
+
+      qs.forEach(q => {
+        maxPoints += q.points;
+        const ans = appState.sessionAnswers[q.id];
+        if (ans && ans.correct) {
+          score += ans.earnedPoints;
+          correctCount++;
+          mastered.add(q.topic);
+        } else {
+          wrongCount++;
+          toReview.add(q.topic);
+        }
+      });
+
+      const total = correctCount + wrongCount;
+      const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - (appState.sessionStartedAt || Date.now())) / 1000));
+
+      rec.attempts.push({
+        date: new Date().toLocaleString("fr-BE"),
+        score,
+        maxPoints,
+        rate,
+        correctCount,
+        wrongCount,
+        elapsedSec,
+        mastered: Array.from(mastered),
+        toReview: Array.from(toReview),
+        answers: { ...appState.sessionAnswers }
+      });
+
+      rec.inProgress = null;
+      saveStudentsDB(db);
+    }
+
+    function renderFinalSummary(qs) {
+      const sumCard = document.getElementById("summary-card");
+      sumCard.style.display = "block";
+
+      let score = 0;
+      let maxPoints = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const failedIds = [];
+      const mastered = new Set();
+      const toReview = new Set();
+
+      qs.forEach(q => {
+        maxPoints += q.points;
+        const ans = appState.sessionAnswers[q.id];
+        if (ans && ans.correct) {
+          score += ans.earnedPoints;
+          correctCount++;
+          mastered.add(q.topic);
+        } else {
+          wrongCount++;
+          failedIds.push(q.id);
+          toReview.add(q.topic);
+        }
+      });
+
+      const rate = qs.length > 0 ? Math.round((correctCount / qs.length) * 100) : 0;
+      const encouragement =
+        rate >= 80
+          ? "🏆 Magnifique maîtrise ! Tu es un(e) vrai(e) expert(e) des engrenages !"
+          : rate >= 50
+          ? "👏 Beau travail ! Tu progresses bien, encore un petit effort sur les notions à revoir."
+          : "💪 Bon début ! Consulte la carte mentale et les fiches mémo puis retente ta chance.";
+
+      sumCard.innerHTML = `
+        <h2>🏁 Bilan de ta session</h2>
+        <p style="font-size: 1.05rem; font-weight: 600; color: #1e3a8a; margin: 0.5rem 0 1rem;">${encouragement}</p>
+        <div class="dashboard-bar">
+          <div class="stat-tile"><div class="label">Score final</div><div class="value">${score} / ${maxPoints} pts</div></div>
+          <div class="stat-tile"><div class="label">Réussite</div><div class="value">${rate} %</div></div>
+          <div class="stat-tile"><div class="label">Correctes</div><div class="value">${correctCount}</div></div>
+          <div class="stat-tile"><div class="label">Incorrectes</div><div class="value">${wrongCount}</div></div>
+        </div>
+        <p><strong>✅ Notions maîtrisées :</strong> ${mastered.size ? Array.from(mastered).join(", ") : "Aucune pour l'instant"}</p>
+        <p style="margin-top: 0.35rem;"><strong>📌 Notions à revoir :</strong> ${toReview.size ? Array.from(toReview).join(", ") : "Aucune, bravo !"}</p>
+        <div class="actions-row">
+          <button class="btn-primary" onclick="restartGame()">🔄 Recommencer le jeu</button>
+          ${failedIds.length > 0 ? `<button class="btn-accent" onclick="retryFailed(${JSON.stringify(failedIds)})">🎯 Refaire uniquement les questions échouées (${failedIds.length})</button>` : ""}
+          <button class="btn-secondary" onclick="showScreen('screen-revision'); switchRevisionTab('mm');">🗺️ Carte mentale</button>
+          <button class="btn-secondary" onclick="showScreen('screen-revision'); switchRevisionTab('memo');">📒 Fiches mémo</button>
+        </div>
+      `;
+    }
+
+    function restartGame() {
+      appState.sessionAnswers = {};
+      appState.currentIndex = 0;
+      appState.sessionStartedAt = Date.now();
+      appState.reviewOnlyIds = null;
+      persistInProgress();
+      updateDashboard();
+      renderQuestionOrSummary();
+    }
+
+    function retryFailed(ids) {
+      appState.reviewOnlyIds = ids;
+      ids.forEach(id => delete appState.sessionAnswers[id]);
+      appState.currentIndex = 0;
+      appState.sessionStartedAt = Date.now();
+      persistInProgress();
+      updateDashboard();
+      renderQuestionOrSummary();
+    }
+
+    /* =====================================================================
+       RÉVISION : CARTE MENTALE & MÉMO
+       ===================================================================== */
+    function switchRevisionTab(tab) {
+      document.getElementById("revision-mm").style.display = tab === "mm" ? "block" : "none";
+      document.getElementById("revision-memo").style.display = tab === "memo" ? "block" : "none";
+      document.getElementById("tab-mm").className = tab === "mm" ? "btn-primary" : "btn-secondary";
+      document.getElementById("tab-memo").className = tab === "memo" ? "btn-primary" : "btn-secondary";
+    }
+
+    function showMmDetail(title, text) {
+      const box = document.getElementById("mm-detail");
+      box.className = "feedback-box ok";
+      box.innerHTML = `<strong>${title} :</strong> ${text}`;
+    }
+
+    /* =====================================================================
+       ESPACE ENSEIGNANT (AUTHENTIFICATION LOCALE CONFIGURABLE)
+       ===================================================================== */
+    async function hashSecret(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function openTeacherSpace() {
+      showScreen("screen-teacher");
+      const savedHash = localStorage.getItem(STORAGE_KEY_TEACHER_HASH);
+      const msg = document.getElementById("teacher-auth-msg");
+      const confirmGroup = document.getElementById("teacher-pass-confirm-group");
+      const btn = document.getElementById("teacher-auth-btn");
+
+      if (!savedHash) {
+        msg.textContent = "Première visite : définissez votre mot de passe enseignant (il sera conservé sur ce navigateur).";
+        confirmGroup.style.display = "block";
+        btn.textContent = "Créer le mot de passe et ouvrir";
+      } else {
+        msg.textContent = "Saisissez votre mot de passe enseignant pour consulter les résultats de la classe.";
+        confirmGroup.style.display = "none";
+        btn.textContent = "Accéder au tableau de bord";
+      }
+    }
+
+    async function handleTeacherAuth(e) {
+      e.preventDefault();
+      const pass = document.getElementById("teacher-pass").value;
+      const savedHash = localStorage.getItem(STORAGE_KEY_TEACHER_HASH);
+
+      if (!savedHash) {
+        const confirmPass = document.getElementById("teacher-pass-confirm").value;
+        if (pass.length < 4 || pass !== confirmPass) {
+          alert("Veuillez saisir deux mots de passe identiques d'au moins 4 caractères.");
+          return;
+        }
+        const h = await hashSecret(pass);
+        localStorage.setItem(STORAGE_KEY_TEACHER_HASH, h);
+        unlockTeacherPanel();
+      } else {
+        const h = await hashSecret(pass);
+        if (h !== savedHash) {
+          alert("Mot de passe incorrect.");
+          return;
+        }
+        unlockTeacherPanel();
+      }
+      document.getElementById("teacher-pass").value = "";
+      document.getElementById("teacher-pass-confirm").value = "";
+    }
+
+    function unlockTeacherPanel() {
+      document.getElementById("teacher-auth-card").style.display = "none";
+      document.getElementById("teacher-panel").style.display = "block";
+      renderClassStats();
+      renderTeacherTable();
+    }
+
+    function lockTeacher() {
+      document.getElementById("teacher-panel").style.display = "none";
+      document.getElementById("teacher-auth-card").style.display = "block";
+    }
+
+    function renderClassStats() {
+      const db = loadStudentsDB();
+      const students = Object.values(db);
+      const completedAttempts = [];
+      const topicStats = {};
+
+      QUESTIONS.forEach(q => {
+        topicStats[q.topic] = { ok: 0, total: 0 };
+      });
+
+      students.forEach(s => {
+        (s.attempts || []).forEach(att => {
+          completedAttempts.push(att);
+          Object.entries(att.answers || {}).forEach(([qId, ans]) => {
+            const q = QUESTIONS.find(item => item.id === qId);
+            if (q && topicStats[q.topic]) {
+              topicStats[q.topic].total++;
+              if (ans.correct) topicStats[q.topic].ok++;
+            }
+          });
+        });
+      });
+
+      const participantCount = students.filter(s => (s.attempts && s.attempts.length > 0) || s.inProgress).length;
+      const avgRate = completedAttempts.length
+        ? Math.round(completedAttempts.reduce((acc, a) => acc + a.rate, 0) / completedAttempts.length)
+        : 0;
+      const bestRate = completedAttempts.length
+        ? Math.max(...completedAttempts.map(a => a.rate))
+        : 0;
+
+      document.getElementById("class-stats").innerHTML = `
+        <div class="stat-tile"><div class="label">Élèves actifs</div><div class="value">${participantCount}</div></div>
+        <div class="stat-tile"><div class="label">Moyenne classe</div><div class="value">${avgRate} %</div></div>
+        <div class="stat-tile"><div class="label">Meilleur résultat</div><div class="value">${bestRate} %</div></div>
+        <div class="stat-tile"><div class="label">Tentatives finies</div><div class="value">${completedAttempts.length}</div></div>
+      `;
+
+      const rankedTopics = Object.entries(topicStats)
+        .filter(([, v]) => v.total > 0)
+        .map(([topic, v]) => ({ topic, pct: Math.round((v.ok / v.total) * 100) }))
+        .sort((a, b) => b.pct - a.pct);
+
+      const bestTopic = rankedTopics[0] ? `${rankedTopics[0].topic} (${rankedTopics[0].pct} %)` : "—";
+      const weakestTopic = rankedTopics.length ? `${rankedTopics[rankedTopics.length - 1].topic} (${rankedTopics[rankedTopics.length - 1].pct} %)` : "—";
+
+      document.getElementById("class-insights").innerHTML = `
+        <strong>📈 Notion la mieux maîtrisée :</strong> ${bestTopic} &nbsp;|&nbsp;
+        <strong>📉 Notion à retravailler en classe :</strong> ${weakestTopic}
+      `;
+    }
+
+    function renderTeacherTable() {
+      const db = loadStudentsDB();
+      const query = (document.getElementById("search-student")?.value || "").trim().toLowerCase();
+      const sortMode = document.getElementById("sort-students")?.value || "recent";
+
+      let rows = Object.values(db)
+        .filter(s => `${s.firstName} ${s.lastName}`.toLowerCase().includes(query))
+        .map(s => {
+          const lastAtt = (s.attempts && s.attempts.length) ? s.attempts[s.attempts.length - 1] : null;
+          const bestAtt = (s.attempts && s.attempts.length) ? Math.max(...s.attempts.map(a => a.rate)) : 0;
+          return { student: s, lastAtt, bestAtt };
+        });
+
+      if (sortMode === "score_desc") {
+        rows.sort((a, b) => b.bestAtt - a.bestAtt);
+      } else if (sortMode === "name_asc") {
+        rows.sort((a, b) => `${a.student.lastName} ${a.student.firstName}`.localeCompare(`${b.student.lastName} ${b.student.firstName}`));
+      }
+
+      const tbody = document.getElementById("teacher-tbody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--muted);">Aucun résultat enregistré pour le moment.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(({ student, lastAtt }) => {
+        if (!lastAtt) {
+          return `<tr>
+            <td><strong>${student.firstName} ${student.lastName}</strong></td>
+            <td>En cours</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>0</td>
+            <td>—</td>
+          </tr>`;
+        }
+        return `<tr>
+          <td><strong>${student.firstName} ${student.lastName}</strong></td>
+          <td>${lastAtt.date}</td>
+          <td>${lastAtt.score} / ${lastAtt.maxPoints}</td>
+          <td>${lastAtt.rate} %</td>
+          <td>${lastAtt.correctCount} / ${lastAtt.wrongCount}</td>
+          <td>${lastAtt.elapsedSec} s</td>
+          <td>${student.attempts.length}</td>
+          <td><button class="btn-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.85rem;" onclick="inspectStudent('${student.firstName.replace(/'/g, "\\'")}', '${student.lastName.replace(/'/g, "\\'")}')">Voir</button></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function inspectStudent(firstName, lastName) {
+      const key = normalizeStudentKey(firstName, lastName);
+      const rec = loadStudentsDB()[key];
+      const box = document.getElementById("attempt-detail-box");
+      if (!rec || !rec.attempts || !rec.attempts.length) return;
+
+      const last = rec.attempts[rec.attempts.length - 1];
+      const historyList = rec.attempts.map((a, idx) => `Tentative ${idx + 1} (${a.date}) : ${a.rate} % (${a.score}/${a.maxPoints} pts)`).join(" • ");
+      box.style.display = "block";
+      box.innerHTML = `
+        <h4>Détail — ${rec.firstName} ${rec.lastName}</h4>
+        <p style="margin-top: 0.35rem;"><strong>Historique :</strong> ${historyList}</p>
+        <p style="margin-top: 0.35rem;"><strong>Notions maîtrisées :</strong> ${last.mastered.join(", ") || "—"}</p>
+        <p style="margin-top: 0.35rem;"><strong>Notions à revoir :</strong> ${last.toReview.join(", ") || "—"}</p>
+      `;
+    }
+
+    function exportCSV() {
+      const db = loadStudentsDB();
+      const lines = [["Prenom", "Nom", "Date", "Score", "MaxPoints", "Reussite_Pct", "Bonnes", "Erreurs", "Duree_Sec", "Notions_A_Revoir"].join(";")];
+
+      Object.values(db).forEach(s => {
+        (s.attempts || []).forEach(a => {
+          lines.push([
+            s.firstName,
+            s.lastName,
+            a.date,
+            a.score,
+            a.maxPoints,
+            a.rate,
+            a.correctCount,
+            a.wrongCount,
+            a.elapsedSec,
+            `"${(a.toReview || []).join(", ")}"`
+          ].join(";"));
+        });
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "resultats_engrenages.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllResults() {
+      if (!confirm("Voulez-vous vraiment effacer tous les résultats des élèves enregistrés sur cet appareil ?")) return;
+      localStorage.removeItem(STORAGE_KEY_STUDENTS);
+      document.getElementById("attempt-detail-box").style.display = "none";
+      renderClassStats();
+      renderTeacherTable();
+    }
+  </script>
+</body>
+</html>
